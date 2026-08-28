@@ -1,0 +1,2 @@
+# opencode-jlceda-drawbot-CN-
+这个仓库包含了你用opencode绘制嘉立创eda所需的webbridge和opencode skills。内含傻瓜式说明，从零到一教会你自动绘图所需的一切
