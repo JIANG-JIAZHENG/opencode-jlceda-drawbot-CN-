@@ -26,42 +26,51 @@
 
 ### 安装步骤
 
-#### 方法一：一键安装（推荐）
 
-1. 解压安装包到任意目录
-2. 右键点击 `install.bat`，选择"以管理员身份运行"
-3. 按照提示完成安装
-4. 双击桌面"启动Kimi-EDA桥接"启动服务
 
-#### 方法二：手动安装
+#### 手动安装
 
-1. **安装桥接服务器**
+
+1.**双击install.bat和start.bat**
+
+
+2. **安装桥接服务器**
    ```bash
    cd bridge-server
    npm install
    node server.js
    ```
 
-2. **加载EDA扩展**
+3. **加载EDA扩展**
    - 打开嘉立创EDA专业版
-   - 菜单：设置 → 扩展 → 加载已解压的扩展
-   - 选择 `eda-extension` 目录
+   - 菜单：高级>扩展管理器>扩展广场。
+   - 搜索api gateway，安装之后启用，配置，【允许外部交互】【显示在顶部菜单】打勾
 
-3. **验证连接**
+4. **验证连接**
    - 浏览器访问 http://localhost:49630/health
    - 看到 `edaConnected: true` 表示连接成功
 
-4. **安装easyeda-api Skill**
+5. **安装easyeda-api Skill**
    -cmd运行：
    -npx clawhub@latest install easyeda-api --workdir "%USERPROFILE%\.config\opencode" --dir skills
 
-5. **推荐再进行一次api gateway和webbridge之间的连接**
+6. **推荐再进行一次api gateway和webbridge之间的连接，并测试opencode能否跑通webbridge**
 
    
 ## 使用方法
 
+1.**安装桥接服务器**
+   ```bash
+   cd bridge-server
+   npm install
+   node server.js
 
-启动桥接服务器和嘉立创EDA后，直接用自然语言向opencode描述你的需求：
+2.**打开opencode和嘉立创**
+  等待连接之后配置你的models就好了
+
+3.**opencode启动
+    /skills,选择easyeda-api
+    直接用自然语言向opencode描述你的需求：
 
 **示例1：简单稳压电路**
 ```
@@ -169,6 +178,15 @@ A: 检查LCSC编号是否正确，确认网络连接正常。
 **Q: 如何更新扩展？**
 A: 替换 `eda-extension` 目录下的文件，在EDA中重新加载扩展。
 
+**Q:哪个models好用？**
+A：必须支持多模态
+   如果需要看图纸成图，你可以加上视觉这个条件，
+   如果需要计算阻抗，你可以加上thinking/reasoning这个条件
+   我推荐Qwen/Qwen3-VL-32B-Thinking（量大管饱）
+
+**Q:为啥里面有kimi的字样？**
+A：本款软件一开始是基于kimi skills开发，后来发现kimi不能发curl指令，实测在opencode里运行没问题的
+
 ## 技术支持
 
 如遇问题，请检查：
@@ -177,6 +195,4 @@ A: 替换 `eda-extension` 目录下的文件，在EDA中重新加载扩展。
 3. 健康检查接口返回信息
 欢迎给我发送邮件联系：r1sk_jiang@163.com。我是QUT准大一电气工程与智能控制的学生（截至2026/8/28）
 
-## 许可证
 
-MIT License
