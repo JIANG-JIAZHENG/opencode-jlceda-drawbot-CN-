@@ -124,7 +124,7 @@ opencode-lceda-skill/
 │   ├── package.json
 │   ├── server.js               # 主服务器
 │   └── install-service.js      # Windows服务安装
-├── api gateway（嘉立创官方脚本）
+├── api gateway                 #嘉立创eda官方脚本，用于api 驱动
 ├── core-modules/               # 核心模块
 │   ├── lceda_client.py         # Python客户端
 │   └── nl_parser.py            # 自然语言解析
