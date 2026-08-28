@@ -184,8 +184,9 @@ A：必须支持多模态
    如果需要计算阻抗，你可以加上thinking/reasoning这个条件
    我推荐Qwen/Qwen3-VL-32B-Thinking（量大管饱）
 
-**Q:为啥里面有kimi的字样？**
+**Q:为啥里面有kimi的字样和很多扩展？**
 A：本款软件一开始是基于kimi skills开发，后来发现kimi不能发curl指令，实测在opencode里运行没问题的
+   有很多扩展是嘉立创官方对于官方扩展是实验性的，有可能推倒重来。我特地加工了https通信、http通信来保证就算嘉立创的api gateway失效了，你也可以加载自定义扩展
 
 ## 技术支持
 
