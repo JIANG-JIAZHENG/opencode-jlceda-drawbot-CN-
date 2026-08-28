@@ -51,9 +51,15 @@
    - 浏览器访问 http://localhost:49630/health
    - 看到 `edaConnected: true` 表示连接成功
 
+4. **安装easyeda-api Skill**
+   -cmd运行：
+   -npx clawhub@latest install easyeda-api --workdir "%USERPROFILE%\.config\opencode" --dir skills
+
+5. **推荐再进行一次api gateway和webbridge之间的连接**
+
+   
 ## 使用方法
 
-### 基本使用
 
 启动桥接服务器和嘉立创EDA后，直接用自然语言向opencode描述你的需求：
 
@@ -169,7 +175,7 @@ A: 替换 `eda-extension` 目录下的文件，在EDA中重新加载扩展。
 1. 桥接服务器控制台输出
 2. 嘉立创EDA开发者工具控制台 (F12连续按3次)
 3. 健康检查接口返回信息
-欢迎给我发送邮件联系：r1sk_jiang@163.com。我是QUT准大一的学生（截至2026/8/28）
+欢迎给我发送邮件联系：r1sk_jiang@163.com。我是QUT准大一电气工程与智能控制的学生（截至2026/8/28）
 
 ## 许可证
 
