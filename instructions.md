@@ -1,0 +1,176 @@
+
+# opencode AI - 嘉立创EDA 自动画图技能
+
+## 简介
+
+让opencode AI通过自然语言控制嘉立创EDA专业版自动画图。只需描述你的电路需求，AI就能自动创建工程、绘制原理图、设计PCB、进行DRC检查和覆铜。
+
+## 功能特性
+
+- ✅ **自然语言理解** - 用中文描述电路，AI自动解析
+- ✅ **工程管理** - 自动创建/保存/打开工程
+- ✅ **元器件库** - 搜索元件、创建自定义库
+- ✅ **原理图绘制** - 自动放置元件、绘制连线
+- ✅ **PCB设计** - 自动布局、设置板框
+- ✅ **DRC检查** - 自动设计规则检查
+- ✅ **覆铜** - 自动创建覆铜区域、重新覆铜
+
+## 快速开始
+
+### 系统要求
+
+- Windows 10/11
+- [Node.js](https://nodejs.org/) 16.0+
+- [嘉立创EDA专业版](https://pro.lceda.cn/) 客户端 V2.0+
+- [Python](https://www.python.org/) 3.8+ (可选，用于自然语言解析)
+
+### 安装步骤
+
+#### 方法一：一键安装（推荐）
+
+1. 解压安装包到任意目录
+2. 右键点击 `install.bat`，选择"以管理员身份运行"
+3. 按照提示完成安装
+4. 双击桌面"启动Kimi-EDA桥接"启动服务
+
+#### 方法二：手动安装
+
+1. **安装桥接服务器**
+   ```bash
+   cd bridge-server
+   npm install
+   node server.js
+   ```
+
+2. **加载EDA扩展**
+   - 打开嘉立创EDA专业版
+   - 菜单：设置 → 扩展 → 加载已解压的扩展
+   - 选择 `eda-extension` 目录
+
+3. **验证连接**
+   - 浏览器访问 http://localhost:49630/health
+   - 看到 `edaConnected: true` 表示连接成功
+
+## 使用方法
+
+### 基本使用
+
+启动桥接服务器和嘉立创EDA后，直接用自然语言向opencode描述你的需求：
+
+**示例1：简单稳压电路**
+```
+帮我画一个5V转3.3V的稳压电路，用AMS1117-3.3芯片，
+输入输出各加一个100uF电解电容和一个100nF陶瓷电容，
+PCB尺寸30x20mm，双层板，顶层和底层都覆铜。
+```
+
+**示例2：单片机最小系统**
+```
+做一个STM32F103C8T6最小系统板，包含：
+- 主芯片 STM32F103C8T6
+- 8MHz 晶振电路
+- 复位电路（10k上拉电阻+按键）
+- 电源去耦电容（100nF）
+- BOOT选择电路
+- USB Type-C 接口
+PCB尺寸50x40mm，2层板，覆铜GND，做DRC检查。
+```
+
+### 支持的操作指令
+
+| 类别 | 示例指令 |
+|------|----------|
+| 工程 | "创建一个XX工程"、"保存工程" |
+| 元件 | "添加一个10k电阻"、"放置STM32芯片" |
+| 原理图 | "把R1接到U1的VCC"、"添加网络标签" |
+| PCB | "创建PCB，40x30mm"、"原理图转PCB" |
+| 布线 | "走一条线从A到B"、"添加过孔" |
+| 覆铜 | "顶层铺地铜"、"重新覆铜" |
+| 检查 | "运行DRC"、"检查设计规则" |
+
+## 架构说明
+
+```
+┌──────────┐   HTTP API   ┌──────────────┐  WebSocket  ┌──────────────┐
+│opencode  │◄────────────►│  桥接服务器   │◄───────────►│  嘉立创EDA   │
+│ (技能)   │              │  (Node.js)   │             │  (扩展)      │
+└──────────┘              └──────────────┘             └──────────────┘
+                                │
+                         ┌──────▼──────┐
+                         │ 自然语言解析 │
+                         │  (Python)   │
+                         └─────────────┘
+```
+
+- **桥接服务器**：Node.js实现，提供HTTP API供AI调用，通过WebSocket与EDA通信
+- **EDA扩展**：运行在嘉立创EDA内，接收指令并调用EDA API执行操作
+- **自然语言解析**：Python模块，将用户描述转换为EDA操作指令
+
+## 目录结构
+
+```
+opencode-lceda-skill/
+├── SKILL.md                    # 技能定义
+├── README.md                   # 本文件
+├── install.bat                 # 一键安装
+├── start.bat                   # 启动服务器
+├── bridge-server/              # 桥接服务器
+│   ├── package.json
+│   ├── server.js               # 主服务器
+│   └── install-service.js      # Windows服务安装
+├── api gateway（嘉立创官方脚本）
+├── core-modules/               # 核心模块
+│   ├── lceda_client.py         # Python客户端
+│   └── nl_parser.py            # 自然语言解析
+├── docs/                       # 文档
+│   ├── installation.md
+│   ├── api-reference.md
+│   └── examples.md
+└── installer/                  # 安装工具
+    └── install.ps1
+```
+
+## API 接口
+
+### 健康检查
+
+```
+GET http://localhost:49630/health
+```
+
+### 执行代码
+
+```
+POST http://localhost:49630/execute
+Content-Type: application/json
+
+{
+  "code": "return await eda.dmt_Project.getCurrentProjectInfo();"
+}
+```
+
+## 常见问题
+
+**Q: 桥接服务器启动失败？**
+A: 检查Node.js是否正确安装，端口49630是否被占用。
+
+**Q: EDA连接不上？**
+A: 确认扩展已加载，查看扩展控制台日志，检查WebSocket端口。
+
+**Q: 元件放置失败？**
+A: 检查LCSC编号是否正确，确认网络连接正常。
+
+**Q: 如何更新扩展？**
+A: 替换 `eda-extension` 目录下的文件，在EDA中重新加载扩展。
+
+## 技术支持
+
+如遇问题，请检查：
+1. 桥接服务器控制台输出
+2. 嘉立创EDA开发者工具控制台 (F12连续按3次)
+3. 健康检查接口返回信息
+欢迎给我发送邮件联系：jiang_super@icloud.com。我是QUT准大一的学生（截至2026/8/28）
+
+## 许可证
+
+MIT License
